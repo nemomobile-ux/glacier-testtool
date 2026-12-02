@@ -42,7 +42,7 @@ Page {
         }
 
         Label {
-            text:  audioStatusToString(player.status)
+            text:  audioStatusToString(player.mediaStatus)
             width: parent.width
             wrapMode: Text.WordWrap
         }
