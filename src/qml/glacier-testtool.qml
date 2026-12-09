@@ -80,7 +80,13 @@ ApplicationWindow {
             label: name
             description: qsTr("passed %1 of %2").arg( (passed < 0) ? 0 : passed ).arg(total)
             onClicked: {
-                var itemPage = main.pageStack.push(Qt.resolvedUrl(pageUrl))
+                // Beside an open test (landscape) the menu switches the test instead of stacking pages
+                var itemPage
+                if (main.pageStack.depth > 1) {
+                    itemPage = main.pageStack.replace(Qt.resolvedUrl(pageUrl))
+                } else {
+                    itemPage = main.pageStack.push(Qt.resolvedUrl(pageUrl))
+                }
                 itemPage.passedTests.connect(function(num) {
                     passed = num
                 })
