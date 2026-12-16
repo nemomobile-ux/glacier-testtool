@@ -35,13 +35,13 @@ Page {
         }
 
         Label {
-            text: act.name
+            id: nameLabel
             width: parent.width;
             wrapMode: Text.Wrap
         }
 
         Label {
-            text: act.valid ? qsTr("Valid") : qsTr("Invalid")
+            id: validLabel
             width: parent.width;
             wrapMode: Text.Wrap
 
@@ -55,10 +55,7 @@ Page {
 
 
         Label {
-            text: (act.state == Actuator.Busy)
-                  ? qsTr("Busy")
-                  : (act.state === Actuator.Ready)
-                    ? qsTr("Ready") : qsTr("Unknown")
+            id: stateLabel
             width: parent.width;
             wrapMode: Text.Wrap
 
@@ -87,6 +84,21 @@ Page {
 
     Actuator {
         id:act
+    }
+
+    // The actuator does not signal changes of these properties, so a binding would not work
+    Timer {
+        interval: 200
+        running: page.visible && Qt.application.active
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: {
+            nameLabel.text = act.name
+            validLabel.text = act.valid ? qsTr("Valid") : qsTr("Invalid")
+            stateLabel.text = act.state === Actuator.Busy
+                    ? qsTr("Busy")
+                    : act.state === Actuator.Ready ? qsTr("Ready") : qsTr("Unknown")
+        }
     }
 
 
