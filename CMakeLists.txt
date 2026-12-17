@@ -20,6 +20,12 @@ find_package(Glacier 1.0 COMPONENTS App REQUIRED)
 
 add_subdirectory(src)
 
+option(BUILD_TESTS "Build the tests" OFF)
+if(BUILD_TESTS)
+	enable_testing()
+	add_subdirectory(tests)
+endif()
+
 # Translations
 file(GLOB TS_FILES translations/*.ts)
 qt_add_translation(QM_FILES ${TS_FILES})
