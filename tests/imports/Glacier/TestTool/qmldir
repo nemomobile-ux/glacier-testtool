@@ -1,0 +1,3 @@
+module Glacier.TestTool
+VolumeKeys 1.0 VolumeKeys.qml
+SystemVolume 1.0 SystemVolume.qml
