@@ -6,19 +6,15 @@ Page {
     id: touchTestPage
 
     property int columnsCount: 20
-    property int itemWidth: 0
-    property int itemHeight: 0
-    property int itemCount: 0
+    readonly property int rowsCount: Math.max(1, Math.round(checkGrid.height / itemWidth))
+    // Not rounded, so that the cells fill the whole page
+    readonly property real itemWidth: Math.max(1, checkGrid.width / columnsCount)
+    readonly property real itemHeight: checkGrid.height / rowsCount
+    readonly property int itemCount: columnsCount * rowsCount
 
     property int checkedElements: 0
 
     signal passedTests(int num);
-
-    Component.onCompleted: {
-        itemWidth = checkGrid.width/columnsCount
-        itemHeight = checkGrid.height/Math.round(checkGrid.height/itemWidth)
-        itemCount = columnsCount*Math.round(checkGrid.height/itemHeight)
-    }
 
     headerTools: HeaderToolsLayout {
         title: qsTr("Touch test")
@@ -39,6 +35,8 @@ Page {
                 width: itemWidth
                 height: itemHeight
                 color: checked ? "green" : "red"
+                // Rotation changes the number of cells
+                Component.onDestruction: if (checked) checkedElements--
             }
         }
 
@@ -46,7 +44,7 @@ Page {
 
     MouseArea{
         anchors.fill: checkGrid
-        onPositionChanged:  {
+        onPositionChanged: function(mouse) {
 
             if ((mouse.x >= width) || (mouse.x < 0)) {
                 return;
@@ -58,14 +56,9 @@ Page {
             var coordX = parseInt(mouse.x / itemWidth)
             var coordY = parseInt(mouse.y / itemHeight)
 
-            if (coordX >= columnsCount) {
-                // outside of grid (overflow to next row)
-                return;
-            }
-            var index = coordY * columnsCount + coordX
-
-            if (!repeater.itemAt(index).checked) {
-                repeater.itemAt(index).checked = true;
+            var item = repeater.itemAt(coordY * columnsCount + coordX)
+            if (item && !item.checked) {
+                item.checked = true;
                 checkedElements++
             }
         }
