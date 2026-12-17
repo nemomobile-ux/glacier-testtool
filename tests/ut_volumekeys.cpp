@@ -43,7 +43,7 @@ void Ut_VolumeKeys::cleanup()
 
 void Ut_VolumeKeys::sendKey(int code, int value)
 {
-    input_event event = { };
+    input_event event = input_event();
     event.type = EV_KEY;
     event.code = code;
     event.value = value;

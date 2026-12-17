@@ -27,7 +27,7 @@ VolumeKeys::VolumeKeys(QObject* parent)
             qWarning() << "Can't read" << name << qt_error_string(errno);
             continue;
         }
-        unsigned char keys[KEY_MAX / 8 + 1] = { };
+        unsigned char keys[KEY_MAX / 8 + 1] = { 0 };
         if (ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(keys)), keys) >= 0
             && (hasKey(keys, KEY_VOLUMEUP) || hasKey(keys, KEY_VOLUMEDOWN))) {
             watch(fd);
