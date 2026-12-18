@@ -12,9 +12,12 @@
         <file>pages/TouchPage.qml</file>
         <file>pages/DisplayPage.qml</file>
         <file>pages/MultiTouchPage.qml</file>
+        <file>pages/VolumePage.qml</file>
+        <file>pages/RingingPage.qml</file>
         <file>pages/ProximityPage.qml</file>
         <file>glacier-testtool.qml</file>
         <file>TestList.qml</file>
+        <file>LayerRow.qml</file>
         <file>images/compass-rose.png</file>
     </qresource>
 </RCC>

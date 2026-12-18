@@ -9,6 +9,9 @@
 
 #include <glacierapp.h>
 
+#include "systemvolume.h"
+#include "volumekeys.h"
+
 Q_DECL_EXPORT int main(int argc, char* argv[])
 {
     QApplication* app = new QApplication(argc, argv);
@@ -30,6 +33,8 @@ Q_DECL_EXPORT int main(int argc, char* argv[])
 
     // QGuiApplication *app = GlacierApp::app(argc, argv);
     app->setOrganizationName("NemoMobile");
+    qmlRegisterType<SystemVolume>("Glacier.TestTool", 1, 0, "SystemVolume");
+    qmlRegisterType<VolumeKeys>("Glacier.TestTool", 1, 0, "VolumeKeys");
     QQuickWindow* window = GlacierApp::showWindow();
     window->setTitle(QObject::tr("Hardware test"));
     window->setIcon(QIcon("/usr/share/glacier-testtool/icons/glacier-testtool.png"));

@@ -9,7 +9,7 @@ export QT_ENABLE_REGEXP_JIT=0
 for test in "$BUILD_DIR"/tests/{tst,ut}_*; do
     [ -x "$test" ] && [ -f "$test" ] || continue
     name=$(basename "$test")
-    if QT_QPA_PLATFORM=offscreen \
+    if QT_QPA_PLATFORM=offscreen QML_IMPORT_PATH="$TESTS/imports" \
         valgrind -q --error-exitcode=99 --leak-check=no --suppressions="$TESTS/valgrind.supp" \
         "$test" > "$BUILD_DIR/$name.valgrind.log" 2>&1; then
         echo "PASS  $name"
