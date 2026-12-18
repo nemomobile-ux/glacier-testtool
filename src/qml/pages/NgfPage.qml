@@ -79,6 +79,17 @@ Page {
             wrapMode: Text.Wrap
         }
 
+        // sms_exists has no file of its own, so it is not in the list of events
+        Button {
+            text: qsTr("sms only vibrates, test the tone")
+            visible: feedback.event === "sms"
+            onClicked: {
+                feedback.stop();
+                feedback.event = "sms_exists"
+                feedback.play();
+            }
+        }
+
         Label {
             text: ngf_status_to_string(feedback.status)
             width: parent.width;
@@ -111,7 +122,8 @@ Page {
 
     NonGraphicalFeedback {
         id: feedback
-        event: "sms"
+        // The tone of a received message; "sms" only vibrates
+        event: "sms_exists"
     }
 
 }
