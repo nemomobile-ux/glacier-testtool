@@ -5,7 +5,7 @@ import Glacier.TestTool
 
 import ".."
 
-Page {
+TestPage {
     id: volumePage
 
     readonly property bool buttonsWork: upRow.result === 1 && downRow.result === 1

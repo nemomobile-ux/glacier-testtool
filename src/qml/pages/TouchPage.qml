@@ -3,7 +3,7 @@ import Nemo
 import Nemo.Controls
 
 // Like the hardware test of Sailfish OS: a finger traced along all edges of the screen passes the test
-Page {
+TestPage {
     id: touchTestPage
 
     property int columnsCount: 10

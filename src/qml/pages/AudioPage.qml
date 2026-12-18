@@ -4,7 +4,7 @@ import Nemo.Controls
 
 import QtMultimedia
 
-Page {
+TestPage {
     id: page
 
     property int passedNumber: soundSheckbox.checked ? 1 : 0

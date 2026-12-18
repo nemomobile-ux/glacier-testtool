@@ -92,12 +92,13 @@ Item {
             touch.move(1, page, 150, 120).stationary(2).press(3, page, 200, 700).commit()
             compare(page.mostFingers, 3)
             compare(spy.count, 1)
-            const finger = findChild(page, "finger0")
+            // The content of a test page is in the fullscreen area of the window
+            const finger = findChild(page.Window.contentItem, "finger0")
             compare(finger.x + finger.width / 2, 150)
             compare(finger.y + finger.height / 2, 120)
             touch.release(1).release(2).release(3).commit()
             compare(page.mostFingers, 3)
-            tryVerify(function() { return findChild(page, "finger0") === null })
+            tryVerify(function() { return findChild(page.Window.contentItem, "finger0") === null })
         }
 
         function test_resultsStay() {

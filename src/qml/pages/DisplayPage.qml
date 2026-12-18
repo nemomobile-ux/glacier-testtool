@@ -2,7 +2,7 @@ import QtQuick
 import Nemo
 import Nemo.Controls
 
-Page {
+TestPage {
     id: displayPage
 
     readonly property list<color> testColors: ["white", "black", "red", "green", "blue"]
