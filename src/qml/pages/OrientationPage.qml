@@ -3,7 +3,7 @@ import Nemo
 import Nemo.Controls
 import QtSensors
 
-Page {
+TestPage {
     id: page
 
     property int passedNumber: 0

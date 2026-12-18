@@ -3,7 +3,7 @@ import Nemo
 import Nemo.Controls
 import QtFeedback
 
-Page {
+TestPage {
     id: page
 
     property int passedNumber: hapticalCheckbox.checked ? 1 : 0

@@ -4,7 +4,7 @@ import Nemo.Controls
 import org.nemomobile.folderlistmodel
 import Nemo.Ngf
 
-Page {
+TestPage {
     id: page
 
     property int passedNumber: soundSheckbox.checked ? 1 : 0
