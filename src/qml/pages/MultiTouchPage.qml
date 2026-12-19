@@ -2,7 +2,7 @@ import QtQuick
 import Nemo
 import Nemo.Controls
 
-Page {
+TestPage {
     id: multiTouchPage
 
     property int mostFingers: 0

@@ -2,7 +2,7 @@ import QtQuick
 import Nemo
 import Nemo.Controls
 
-Page {
+TestPage {
     id: touchTestPage
 
     property int columnsCount: 20

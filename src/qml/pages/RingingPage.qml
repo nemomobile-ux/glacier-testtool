@@ -6,7 +6,7 @@ import Nemo.Ngf
 
 import ".."
 
-Page {
+TestPage {
     id: ringingPage
 
     // Results by sound: the speaker first, then the events that the phone uses

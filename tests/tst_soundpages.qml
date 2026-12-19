@@ -77,8 +77,9 @@ Item {
             const spy = createTemporaryObject(spyComponent, main, {target: page})
             const player = findChild(page, "player")
             const feedback = findChild(page, "feedback")
-            const speaker = findChild(page, "speaker")
-            const ringtone = findChild(page, "ringtone")
+            // The content of a test page is in the fullscreen area of the window
+            const speaker = findChild(page.Window.contentItem, "speaker")
+            const ringtone = findChild(page.Window.contentItem, "ringtone")
 
             verify(speaker.title !== "")
             click(speaker, "startButton")

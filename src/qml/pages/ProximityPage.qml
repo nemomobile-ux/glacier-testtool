@@ -4,7 +4,7 @@ import Nemo.Controls
 import QtSensors
 import QtCharts
 
-Page {
+TestPage {
     id: page
 
     property int passedNumber: (nearTest.passed ? 1 : 0) + (farTest.passed ? 1 : 0)
