@@ -2,23 +2,46 @@ import QtQuick
 import Nemo
 import Nemo.Controls
 
+// Like the hardware test of Sailfish OS: a finger traced along all edges of the screen passes the test
 Page {
     id: touchTestPage
 
-    property int columnsCount: 20
-    readonly property int rowsCount: Math.max(1, Math.round(checkGrid.height / itemWidth))
+    property int columnsCount: 10
+    readonly property int rowsCount: Math.max(3, Math.round(checkGrid.height / itemWidth))
     // Not rounded, so that the cells fill the whole page
     readonly property real itemWidth: Math.max(1, checkGrid.width / columnsCount)
     readonly property real itemHeight: checkGrid.height / rowsCount
-    readonly property int itemCount: columnsCount * rowsCount
+    // Only the cells along the edges are tested
+    readonly property int itemCount: 2 * columnsCount + 2 * (rowsCount - 2)
 
     property int checkedElements: 0
 
     signal passedTests(int num);
 
+    function checkAt(x, y) {
+        if (x < 0 || x >= checkGrid.width || y < 0 || y >= checkGrid.height) {
+            return
+        }
+        const column = Math.floor(x / itemWidth)
+        const row = Math.floor(y / itemHeight)
+        const item = repeater.itemAt(row * columnsCount + column)
+        if (item && item.onEdge && !item.checked) {
+            item.checked = true
+            checkedElements++
+        }
+    }
+
     headerTools: HeaderToolsLayout {
         title: qsTr("Touch test")
         showBackButton: true
+    }
+
+    Label {
+        anchors.centerIn: parent
+        width: parent.width - 2 * touchTestPage.itemWidth - 2 * Theme.itemSpacingLarge
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.Wrap
+        text: qsTr("Trace all edges of the screen with a finger until every square is green.")
     }
 
     Grid{
@@ -28,13 +51,19 @@ Page {
 
         Repeater{
             id: repeater;
-            model: itemCount
+            model: columnsCount * rowsCount
             delegate: Rectangle{
                 id: touchItem
+                required property int index
+                readonly property int column: index % touchTestPage.columnsCount
+                readonly property int row: Math.floor(index / touchTestPage.columnsCount)
+                readonly property bool onEdge: row === 0 || row === touchTestPage.rowsCount - 1
+                                               || column === 0 || column === touchTestPage.columnsCount - 1
                 property bool checked: false
                 width: itemWidth
                 height: itemHeight
-                color: checked ? "green" : "red"
+                color: !onEdge ? "transparent" : checked ? "green" : "red"
+                border.color: onEdge ? Theme.backgroundColor : "transparent"
                 // Rotation changes the number of cells
                 Component.onDestruction: if (checked) checkedElements--
             }
@@ -44,23 +73,11 @@ Page {
 
     MouseArea{
         anchors.fill: checkGrid
+        onPressed: function(mouse) {
+            touchTestPage.checkAt(mouse.x, mouse.y)
+        }
         onPositionChanged: function(mouse) {
-
-            if ((mouse.x >= width) || (mouse.x < 0)) {
-                return;
-            }
-            if ((mouse.y >= height) || (mouse.y < 0)) {
-                return;
-            }
-
-            var coordX = parseInt(mouse.x / itemWidth)
-            var coordY = parseInt(mouse.y / itemHeight)
-
-            var item = repeater.itemAt(coordY * columnsCount + coordX)
-            if (item && !item.checked) {
-                item.checked = true;
-                checkedElements++
-            }
+            touchTestPage.checkAt(mouse.x, mouse.y)
         }
     }
 
