@@ -1,12 +1,24 @@
 import QtQuick
 import QtQuick.Window
+import Nemo
 import Nemo.Controls
-
-import "pages"
 
 ApplicationWindow {
     id: main
-    initialPage: AccelerometerPage{}
+    // No test runs at start: in landscape this page is beside the test list
+    initialPage: Page {
+        headerTools: HeaderToolsLayout {
+            title: qsTr("Hardware test")
+        }
+
+        Label {
+            anchors.centerIn: parent
+            width: parent.width - Theme.itemSpacingLarge * 2
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            text: qsTr("Select a test")
+        }
+    }
 
     mainMenu: TestList {
         id: testList
