@@ -22,6 +22,7 @@ ApplicationWindow {
 
     mainMenu: TestList {
         id: testList
+        objectName: "testList"
 
         onTestSelected: function(pageUrl) {
             // Beside an open test (landscape) the menu switches the test instead of stacking pages
@@ -34,6 +35,17 @@ ApplicationWindow {
             itemPage.passedTests.connect(function(num) {
                 testList.storeResult(pageUrl, num)
             })
+            testList.openPageUrl = pageUrl
+        }
+
+        Connections {
+            target: main.pageStack
+            function onDepthChanged() {
+                // Back on the first page: no test is open
+                if (main.pageStack.depth === 1) {
+                    testList.openPageUrl = ""
+                }
+            }
         }
     }
 }

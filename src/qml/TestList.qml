@@ -8,6 +8,8 @@ ListView {
     id: testListView
 
     property int revision: 0
+    // The test page that is open beside or above the menu; its row is marked
+    property string openPageUrl: ""
 
     signal testSelected(string pageUrl)
 
@@ -139,6 +141,7 @@ ListView {
                                : passed === -1 ? "image://theme/minus" : "image://theme/times"
         width: testListView.width
         label: name
+        selected: pageUrl === testListView.openPageUrl
         description: passed === -1 ? qsTr("Not tested") : qsTr("passed %1 of %2").arg(passed).arg(total)
         onClicked: testListView.testSelected(pageUrl)
     }
