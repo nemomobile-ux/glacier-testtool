@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Glacier app icon: test tool. Red circle, off-white stethoscope (medical, distinct from the green dialer).
+<!-- Glacier app icon: test tool. Dark grey circle like settings, off-white stethoscope (system tool family).
      The stethoscope outline is the one from the current glacier-testtool icon, scaled and centered. -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="512" height="512" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f2685c"/>
-      <stop offset="1" stop-color="#c4161c"/>
+      <stop offset="0" stop-color="#6d706c"/>
+      <stop offset="1" stop-color="#343633"/>
     </linearGradient>
     <linearGradient id="highlight" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
@@ -22,7 +22,7 @@
   </defs>
   <circle cx="256" cy="256" r="256" fill="url(#background)"/>
   <circle cx="256" cy="256" r="251" fill="none" stroke="url(#highlight)" stroke-width="10"/>
-  <use xlink:href="#stethoscope" fill="#5a0000" fill-opacity="0.18" stroke="#5a0000" stroke-opacity="0.18" transform="translate(0 4)"/>
-  <use xlink:href="#stethoscope" fill="#5a0000" fill-opacity="0.12" stroke="#5a0000" stroke-opacity="0.12" transform="translate(0 10)"/>
+  <use xlink:href="#stethoscope" fill="#000000" fill-opacity="0.18" stroke="#000000" stroke-opacity="0.18" transform="translate(0 4)"/>
+  <use xlink:href="#stethoscope" fill="#000000" fill-opacity="0.12" stroke="#000000" stroke-opacity="0.12" transform="translate(0 10)"/>
   <use xlink:href="#stethoscope" fill="url(#symbol)" stroke="url(#symbol)"/>
 </svg>
