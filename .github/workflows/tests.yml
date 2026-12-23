@@ -12,6 +12,7 @@ jobs:
       package: glacier-testtool
       # The package does not have libpulse as a build dependency yet. Only the tests need the others.
       extra-packages: pkgconfig(libpulse-mainloop-glib) cmake(Qt6QuickTest) qt6-declarative-imports qtquickcontrols-nemo
+        qt6-charts-imports qt6-sensors-imports
       plain: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTS=ON
         cmake --build build
