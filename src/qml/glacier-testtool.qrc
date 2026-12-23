@@ -3,6 +3,7 @@
         <file>pages/MagnetometerPage.qml</file>
         <file>pages/HapticsPage.qml</file>
         <file>pages/AudioPage.qml</file>
+        <file>pages/MicrophonePage.qml</file>
         <file>pages/CompassPage.qml</file>
         <file>pages/LightPage.qml</file>
         <file>pages/NgfPage.qml</file>

@@ -1,3 +1,7 @@
 module QtMultimedia
 MediaPlayer 1.0 MediaPlayer.qml
 AudioOutput 1.0 AudioOutput.qml
+AudioInput 1.0 AudioInput.qml
+CaptureSession 1.0 CaptureSession.qml
+MediaDevices 1.0 MediaDevices.qml
+MediaRecorder 1.0 MediaRecorder.qml
