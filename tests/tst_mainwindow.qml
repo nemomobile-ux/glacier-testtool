@@ -30,7 +30,7 @@ TestCase {
         menu.testSelected("pages/VolumePage.qml")
         tryCompare(window.pageStack, "depth", 2)
         verify(row.selected)
-        verify(!findChild(menu, "pages/HapticsPage.qml").selected)
+        verify(!findChild(menu, "pages/AudioPage.qml").selected)
 
         window.pageStack.pop()
         tryCompare(window.pageStack, "depth", 1)

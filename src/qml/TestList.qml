@@ -106,6 +106,12 @@ ListView {
         }
         ListElement {
             group: qsTr("Sound and vibration")
+            name: qsTr("Microphone")
+            total: 1
+            pageUrl: "pages/MicrophonePage.qml"
+        }
+        ListElement {
+            group: qsTr("Sound and vibration")
             name: qsTr("Volume buttons")
             total: 4
             pageUrl: "pages/VolumePage.qml"
