@@ -4,6 +4,8 @@ import Nemo.Controls
 import QtSensors
 import QtCharts
 
+import ".."
+
 Page {
     id: page
 
@@ -22,16 +24,19 @@ Page {
 
     Flickable {
         id: mainFlickable
-        width: parent.width;
-        height: parent.height;
-        anchors.margins: Theme.itemSpacingMedium
+        anchors {
+            fill: parent
+            margins: Theme.itemSpacingLarge
+        }
         contentHeight: flickableColumn.height
+        clip: true
         Column {
             id: flickableColumn
             width: parent.width;
             spacing: Theme.itemSpacingSmall
             Label {
                 id: testLabel
+                objectName: "readingLabel"
                 text: qsTr("x = %1; y = %2; z = %3").arg("-").arg("-").arg("-")
                 width: parent.width;
                 wrapMode: Text.Wrap
@@ -66,10 +71,14 @@ Page {
 
 
             ChartView {
+                objectName: "chart"
                 title: qsTr("Accelerometers")
                 width: parent.width
                 height: page.height/2
                 antialiasing: true
+                backgroundColor: Theme.backgroundColor
+                titleColor: Theme.textColor
+                legend.labelColor: Theme.textColor
 
                 LineSeries {
                     id: xSeries
@@ -79,11 +88,17 @@ Page {
                         id: xAxisSettings
                         min: 0
                         max: 100
+                        color: Theme.fillColor
+                        gridLineColor: Theme.fillColor
+                        labelsColor: Theme.textColor
                     }
 
                     axisY: ValueAxis {
                         min: -20
                         max: 20
+                        color: Theme.fillColor
+                        gridLineColor: Theme.fillColor
+                        labelsColor: Theme.textColor
                     }
 
                 }
@@ -103,44 +118,45 @@ Page {
 
             }
 
-            ListViewItemWithActions {
+            LayerRow {
                 id: testX
-                property bool passed: false;
-                label: qsTr("X axis > 9 m/s²")
-                icon: (passed) ? "image://theme/check" : "image://theme/times";
-                showNext: false
+                property bool passed: false
+                objectName: "xAxisRow"
+                width: parent.width
+                title: qsTr("X axis > 9 m/s²")
+                result: passed ? 1 : -1
             }
 
-            ListViewItemWithActions {
+            LayerRow {
                 id: testY
-                property bool passed: false;
-                label: qsTr("Y axis > 9 m/s²")
-                icon: (passed) ? "image://theme/check" : "image://theme/times";
-                showNext: false
+                property bool passed: false
+                width: parent.width
+                title: qsTr("Y axis > 9 m/s²")
+                result: passed ? 1 : -1
             }
 
-            ListViewItemWithActions {
+            LayerRow {
                 id: testZ
-                property bool passed: false;
-                label: qsTr("Z axis > 9 m/s²")
-                icon: (passed) ? "image://theme/check" : "image://theme/times";
-                showNext: false
+                property bool passed: false
+                width: parent.width
+                title: qsTr("Z axis > 9 m/s²")
+                result: passed ? 1 : -1
             }
 
-            ListViewItemWithActions {
+            LayerRow {
                 id: calmStateTest
-                property bool passed: false;
-                label: qsTr("Lying on the table")
-                icon: (passed) ? "image://theme/check" : "image://theme/times";
-                showNext: false
+                property bool passed: false
+                width: parent.width
+                title: qsTr("Lying on the table")
+                result: passed ? 1 : -1
             }
 
-            ListViewItemWithActions {
+            LayerRow {
                 id: twoGTest
-                property bool passed: false;
-                label: qsTr("More than > 20  m/s² (2G)")
-                icon: (passed) ? "image://theme/check" : "image://theme/times";
-                showNext: false
+                property bool passed: false
+                width: parent.width
+                title: qsTr("More than > 20  m/s² (2G)")
+                result: passed ? 1 : -1
             }
 
 
