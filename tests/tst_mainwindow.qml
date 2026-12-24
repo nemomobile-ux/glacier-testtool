@@ -36,4 +36,45 @@ TestCase {
         tryCompare(window.pageStack, "depth", 1)
         verify(!row.selected)
     }
+
+    function test_touchTestIsFullscreen_data() {
+        // In landscape the test list is beside the page, the test covers it too
+        return [
+            {tag: "portrait", width: 400, height: 800},
+            {tag: "landscape", width: 800, height: 400}
+        ]
+    }
+
+    // The touch test checks the edges of the screen, so its page covers the whole window
+    function test_touchTestIsFullscreen(data) {
+        const component = Qt.createComponent("../src/qml/glacier-testtool.qml")
+        compare(component.status, Component.Ready, component.errorString())
+        const window = createTemporaryObject(component, null, {width: data.width, height: data.height, visible: true})
+        verify(window)
+        const menu = findChild(window, "testList")
+        tryVerify(function() { return findChild(menu, "pages/TouchPage.qml") !== null })
+
+        menu.testSelected("pages/TouchPage.qml")
+        tryCompare(window.pageStack, "depth", 2)
+        tryCompare(window.pageStack, "busy", false)
+        const page = window.pageStack.currentItem
+        verify(page.hasOwnProperty("checkedElements"))
+        compare(page.mapToItem(null, 0, 0), Qt.point(0, 0))
+        compare(page.width, data.width)
+        compare(page.height, data.height)
+
+        // A double tap in the middle shows the header with the back button, another one hides it
+        mouseDoubleClickSequence(page, page.width / 2, page.height / 2)
+        tryVerify(function() { return page.width * page.height < data.width * data.height })
+        mouseDoubleClickSequence(page, page.width / 2, page.height / 2)
+        tryCompare(page, "height", data.height)
+        compare(page.checkedElements, 0)
+
+        // Other tests keep the header
+        menu.testSelected("pages/AudioPage.qml")
+        tryCompare(window.pageStack, "busy", false)
+        const other = window.pageStack.currentItem
+        verify(!other.hasOwnProperty("checkedElements"))
+        verify(other.width * other.height < data.width * data.height)
+    }
 }

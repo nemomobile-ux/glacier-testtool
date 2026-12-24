@@ -31,6 +31,8 @@ Page {
         }
     }
 
+    // The page edges are the screen edges only without the header; a double tap shows it, with the back button
+    headerShown: false
     headerTools: HeaderToolsLayout {
         title: qsTr("Touch test")
         showBackButton: true
@@ -42,6 +44,7 @@ Page {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         text: qsTr("Trace all edges of the screen with a finger until every square is green.")
+              + "\n\n" + qsTr("Double tap to show or hide the header.")
     }
 
     Grid{
@@ -79,6 +82,7 @@ Page {
         onPositionChanged: function(mouse) {
             touchTestPage.checkAt(mouse.x, mouse.y)
         }
+        onDoubleClicked: touchTestPage.headerShown = !touchTestPage.headerShown
     }
 
 
