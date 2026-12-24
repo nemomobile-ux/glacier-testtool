@@ -76,6 +76,8 @@ Page {
 
     MouseArea{
         anchors.fill: checkGrid
+        // A finger along an edge from the left corner must not start the back gesture of the window
+        preventStealing: true
         onPressed: function(mouse) {
             touchTestPage.checkAt(mouse.x, mouse.y)
         }
