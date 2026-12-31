@@ -4,6 +4,8 @@ import Nemo.Controls
 import QtSensors
 import QtCharts
 
+import ".."
+
 Page {
     id: page
 
@@ -31,6 +33,10 @@ Page {
             width: parent.width;
             spacing: Theme.itemSpacingSmall
 
+
+            SensorMissingLabel {
+                sensor: proximitySensor
+            }
 
             Label {
                 text: qsTr("Identifier: %1").arg(proximitySensor.identifier)

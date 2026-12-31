@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
+        <file>SensorMissingLabel.qml</file>
         <file>pages/MagnetometerPage.qml</file>
         <file>pages/HapticsPage.qml</file>
         <file>pages/AudioPage.qml</file>

@@ -34,6 +34,10 @@ Page {
             id: flickableColumn
             width: parent.width;
             spacing: Theme.itemSpacingSmall
+            SensorMissingLabel {
+                sensor: accel
+            }
+
             Label {
                 id: testLabel
                 objectName: "readingLabel"
