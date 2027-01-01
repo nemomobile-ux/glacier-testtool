@@ -9,3 +9,6 @@ Name[de]=Hardwaretest
 Name[cs]=Test hardware
 Name[uk]=Hardware test
 Name[fi]=Laitteistotesti
+
+[X-Sailjail]
+Sandboxing=Disabled
