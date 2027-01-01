@@ -3,6 +3,8 @@ import Nemo
 import Nemo.Controls
 import QtSensors
 
+import ".."
+
 Page {
     id: page
 
@@ -30,6 +32,10 @@ Page {
             id: column
             width: parent.width;
             spacing: Theme.itemSpacingSmall
+
+            SensorMissingLabel {
+                sensor: orient
+            }
 
             Label {
                 id: testLabel

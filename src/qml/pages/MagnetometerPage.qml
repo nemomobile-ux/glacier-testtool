@@ -4,6 +4,8 @@ import Nemo.Controls
 import QtSensors
 import QtCharts
 
+import ".."
+
 Page {
     id: page
 
@@ -31,6 +33,10 @@ Page {
             id: flickableColumn
             width: parent.width;
             spacing: Theme.itemSpacingSmall
+            SensorMissingLabel {
+                sensor: magnet
+            }
+
             Label {
                 id: testLabel
                 text: qsTr("x = %1; y = %2; z = %3").arg("-").arg("-").arg("-")
